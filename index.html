@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список сотрудников</title>
+  <link rel="stylesheet" href="assets/styles/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Список сотрудников</h1>
+      <button class="btn-add" id="btnAdd">
+        <i class="fas fa-plus"></i> Добавить сотрудника
+      </button>
+    </header>
+
+    <div class="search-section">
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="Поиск по ФИО..." autocomplete="off">
+        <button class="btn-keyboard" id="btnKeyboard" title="Виртуальная клавиатура">
+          <i class="fas fa-keyboard"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="employees-list" id="employeesList">
+      <!-- Список сотрудников будет добавлен через JavaScript -->
+    </div>
+
+    <div class="pagination">
+      <button class="btn-prev" id="btnPrev" disabled>Назад</button>
+      <button class="btn-next" id="btnNext">Вперед</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Добавить сотрудника</h2>
+        <button class="modal-close" id="modalClose">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="employeeForm">
+        <div class="form-group">
+          <label for="fullName">ФИО *</label>
+          <input type="text" id="fullName" required>
+        </div>
+
+        <div class="form-group">
+          <label>Контакты</label>
+          <div class="contacts-group">
+            <div class="contact-item">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" placeholder="+7 (999) 999-99-99">
+            </div>
+            <div class="contact-item">
+              <label for="email">Электронная почта</label>
+              <input type="email" id="email" placeholder="example@mail.ru">
+            </div>
+            <div class="contact-item">
+              <label>Социальные сети</label>
+              <div class="social-networks">
+                <button type="button" class="social-btn" data-social="vk" title="ВКонтакте">
+                  <i class="fab fa-vk"></i>
+                </button>
+                <button type="button" class="social-btn" data-social="telegram" title="Telegram">
+                  <i class="fab fa-telegram"></i>
+                </button>
+                <button type="button" class="social-btn" data-social="whatsapp" title="WhatsApp">
+                  <i class="fab fa-whatsapp"></i>
+                </button>
+                <button type="button" class="social-btn" data-social="instagram" title="Instagram">
+                  <i class="fab fa-instagram"></i>
+                </button>
+                <button type="button" class="social-btn" data-social="facebook" title="Facebook">
+                  <i class="fab fa-facebook"></i>
+                </button>
+                <button type="button" class="social-btn" data-social="ok" title="Одноклассники">
+                  <i class="fab fa-odnoklassniki"></i>
+                </button>
+                <button type="button" class="social-btn" data-social="twitter" title="Twitter">
+                  <i class="fab fa-twitter"></i>
+                </button>
+              </div>
+              <div class="social-inputs" id="socialInputs"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="position">Должность *</label>
+          <input type="text" id="position" required>
+        </div>
+
+        <div class="form-group">
+          <label for="experience">Стаж (лет)</label>
+          <input type="number" id="experience" min="0" step="0.5">
+        </div>
+
+        <div class="form-group">
+          <label for="officeNumber">Номер кабинета</label>
+          <input type="text" id="officeNumber">
+        </div>
+
+        <div class="form-group">
+          <label for="workHours">Часы работы</label>
+          <input type="text" id="workHours" placeholder="09:00 - 18:00">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" id="btnCancel">Отмена</button>
+          <button type="submit" class="btn-submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Виртуальная клавиатура -->
+  <div class="virtual-keyboard" id="virtualKeyboard">
+    <div class="keyboard-header">
+      <h3>Виртуальная клавиатура</h3>
+      <button class="keyboard-close" id="keyboardClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="keyboard-content">
+      <div class="keyboard-row">
+        <button class="key" data-key="а">а</button>
+        <button class="key" data-key="б">б</button>
+        <button class="key" data-key="в">в</button>
+        <button class="key" data-key="г">г</button>
+        <button class="key" data-key="д">д</button>
+        <button class="key" data-key="е">е</button>
+        <button class="key" data-key="ё">ё</button>
+        <button class="key" data-key="ж">ж</button>
+        <button class="key" data-key="з">з</button>
+        <button class="key" data-key="и">и</button>
+        <button class="key" data-key="й">й</button>
+        <button class="key" data-key="к">к</button>
+      </div>
+      <div class="keyboard-row">
+        <button class="key" data-key="л">л</button>
+        <button class="key" data-key="м">м</button>
+        <button class="key" data-key="н">н</button>
+        <button class="key" data-key="о">о</button>
+        <button class="key" data-key="п">п</button>
+        <button class="key" data-key="р">р</button>
+        <button class="key" data-key="с">с</button>
+        <button class="key" data-key="т">т</button>
+        <button class="key" data-key="у">у</button>
+        <button class="key" data-key="ф">ф</button>
+        <button class="key" data-key="х">х</button>
+      </div>
+      <div class="keyboard-row">
+        <button class="key key-shift" id="keyShift" data-action="shift">
+          <i class="fas fa-arrow-up"></i>
+        </button>
+        <button class="key" data-key="ц">ц</button>
+        <button class="key" data-key="ч">ч</button>
+        <button class="key" data-key="ш">ш</button>
+        <button class="key" data-key="щ">щ</button>
+        <button class="key" data-key="ъ">ъ</button>
+        <button class="key" data-key="ы">ы</button>
+        <button class="key" data-key="ь">ь</button>
+        <button class="key" data-key="э">э</button>
+        <button class="key" data-key="ю">ю</button>
+        <button class="key" data-key="я">я</button>
+        <button class="key key-backspace" data-action="backspace">
+          <i class="fas fa-backspace"></i>
+        </button>
+      </div>
+      <div class="keyboard-row">
+        <button class="key key-numbers" id="keyNumbers" data-action="numbers">
+          <i class="fas fa-hashtag"></i> :
+        </button>
+        <button class="key key-space" data-action="space">Пробел</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/scripts/script.js"></script>
+</body>
+
+</html>
